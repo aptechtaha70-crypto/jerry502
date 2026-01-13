@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Our Story | GiftJoy Premium</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { 
+            --accent-pink: #ff4d6d; 
+            --soft-pink: #fff0f3; 
+            --dark-blue: #1a1a1a; 
+            --whatsapp-green: #25d366; 
+        }
+        
+        body { font-family: 'Poppins', sans-serif; background-color: #fdfdfd; color: #333; overflow-x: hidden; }
+
+        /* --- Navbar --- */
+        .navbar { backdrop-filter: blur(10px); background: rgba(255, 255, 255, 0.9) !important; transition: 0.4s; }
+        .text-pink { color: var(--accent-pink) !important; }
+        .nav-link { font-weight: 500; transition: 0.3s; }
+        .nav-link:hover { color: var(--accent-pink) !important; }
+
+        /* --- WhatsApp Float --- */
+        .whatsapp-float {
+            position: fixed; width: 60px; height: 60px; bottom: 30px; right: 30px;
+            background-color: var(--whatsapp-green); color: #FFF; border-radius: 50px;
+            display: flex; align-items: center; justify-content: center; font-size: 30px;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4); z-index: 1000;
+            text-decoration: none; animation: whatsapp-pulse 2s infinite;
+        }
+        @keyframes whatsapp-pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* --- Hero Section --- */
+        .about-hero {
+            background: linear-gradient(rgba(26, 26, 26, 0.75), rgba(26, 26, 26, 0.6)), 
+                        url('https://images.unsplash.com/photo-1549465220-1a8b9238cd48?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            height: 600px; display: flex; align-items: center; justify-content: center;
+            color: white; text-align: center; clip-path: ellipse(150% 100% at 50% 0%);
+        }
+        .hero-content h1 { font-family: 'Playfair Display', serif; font-size: 5rem; line-height: 1.1; }
+
+        /* --- Stats Cards with Animation Styling --- */
+        .stat-box { 
+            padding: 40px 20px; border-radius: 25px; background: white; 
+            border: 1px solid #eee; transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+        }
+        .stat-box:hover { transform: translateY(-15px); box-shadow: 0 20px 40px rgba(255, 77, 109, 0.15); border-color: var(--accent-pink); }
+        .stat-number { font-size: 3.5rem; font-weight: 800; color: var(--accent-pink); display: inline-block; }
+
+        /* --- Value Cards Flip Effect --- */
+        .mission-card {
+            border: none; border-radius: 30px; padding: 40px; background: #fff;
+            transition: 0.5s; position: relative; overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        }
+        .mission-card:hover { 
+            transform: translateY(-10px) scale(1.02); 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+            border-bottom: 4px solid var(--accent-pink);
+        }
+        .mission-card i { background: var(--soft-pink); width: 80px; height: 80px; line-height: 80px; border-radius: 20px; margin-bottom: 25px; transition: 0.3s; }
+        .mission-card:hover i { transform: rotateY(360deg); background: var(--accent-pink); color: white; }
+
+        /* --- Founder Section --- */
+        .quote-section { 
+            background: var(--dark-blue); color: white; padding: 100px 0; 
+            border-radius: 60px; margin: 80px 0; position: relative;
+        }
+        .founder-img { width: 150px; height: 150px; border-radius: 50%; border: 5px solid var(--accent-pink); margin-bottom: 25px; object-fit: cover; transition: 0.5s; }
+        .founder-img:hover { transform: rotate(5deg) scale(1.1); }
+        
+        footer { background: #000; padding: 60px 0; }
+        .social-links a { width: 45px; height: 45px; display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.1); border-radius: 50%; transition: 0.3s; color: white; text-decoration: none; }
+        .social-links a:hover { background: var(--accent-pink); transform: translateY(-5px); }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.8rem; }
+            .about-hero { height: 450px; clip-path: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="https://wa.me/923162657833" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="home.html">Gift<span class="text-pink">Joy</span></a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="birthday.html">Birthday</a></li>
+                    <li class="nav-item"><a class="nav-link" href="anniversary.html">Anniversary</a></li>
+                    <li class="nav-item"><a class="nav-link" href="personalized.html">Personalized</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="#">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="reviews.html">Review Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="about-hero">
+        <div class="hero-content container">
+            <h6 style="letter-spacing: 4px; color: var(--accent-pink); text-transform: uppercase; font-weight: bold;">Crafting Memories Since 2025</h6>
+            <h1 class="display-1">The Story Behind <br>Your <span class="text-pink">Perfect Gift</span></h1>
+            <p class="fs-5 mx-auto mt-4" style="max-width: 700px; opacity: 0.9;">GiftJoy sirf ek business nahi, ek jazba hai jo har tohfay mein nazar aata hai.</p>
+        </div>
+    </header>
+
+    <section class="container" style="margin-top: -100px; position: relative; z-index: 10;">
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="stat-box shadow-lg">
+                    <div>
+                        <span class="stat-number counter" data-target="5000">0</span>
+                        <span class="stat-number">+</span>
+                    </div>
+                    <span class="text-uppercase small fw-bold text-muted">Gifts Delivered</span>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-box shadow-lg">
+                    <div>
+                        <span class="stat-number counter" data-target="98">0</span>
+                        <span class="stat-number">%</span>
+                    </div>
+                    <span class="text-uppercase small fw-bold text-muted">Happy Faces</span>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-box shadow-lg">
+                    <div>
+                        <span class="stat-number counter" data-target="24">0</span>
+                        <span class="stat-number">/7</span>
+                    </div>
+                    <span class="text-uppercase small fw-bold text-muted">Human Support</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container my-5 py-5">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6 order-2 order-lg-1">
+                <h6 class="text-pink fw-bold text-uppercase">Humara Maqsad</h6>
+                <h2 class="display-5 fw-bold mb-4">Shuruat ek <span class="text-pink">Zid</span> se hui</h2>
+                <p>Humne GiftJoy isliye banaya taaki har tohfa dene wala fakhr mehsoos kare. Hamari packaging aur quality hi hamari pehchan hai.</p>
+                <div class="row mt-4 g-3">
+                    <div class="col-sm-6"><i class="fas fa-check-circle text-pink me-2"></i> Premium Quality</div>
+                    <div class="col-sm-6"><i class="fas fa-check-circle text-pink me-2"></i> Express Delivery</div>
+                </div>
+            </div>
+            <div class="col-lg-6 order-1 order-lg-2">
+                <div class="img-stack">
+                    <img src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=800&q=80" class="img-fluid" style="border-radius: 40px;" alt="Gift Box">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-light py-5">
+        <div class="container my-5 text-center">
+            <h2 class="display-6 fw-bold mb-5">Our <span class="text-pink">Core Values</span></h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="mission-card h-100">
+                        <i class="fas fa-gem fs-2"></i>
+                        <h4 class="fw-bold">Pure Love</h4>
+                        <p class="text-muted small">Har parcel mein thori si mohabbat aur bohot sa khayal.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="mission-card h-100">
+                        <i class="fas fa-bolt fs-2"></i>
+                        <h4 class="fw-bold">Fast Lane</h4>
+                        <p class="text-muted small">Late delivery? Humare dictionary mein ye word nahi hai.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="mission-card h-100">
+                        <i class="fas fa-heart fs-2"></i>
+                        <h4 class="fw-bold">100% Joy</h4>
+                        <p class="text-muted small">Aapki muskurahat hamari asal kamai hai.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="quote-section text-center px-4">
+            <img src="https://i.pinimg.com/736x/8c/ef/2e/8cef2e90c646d4099c1e9ee4aa23e4c0.jpg" alt="Founder" class="founder-img shadow-lg">
+            <h3 class="display-6 fst-italic mb-4">"Gifts are emotions wrapped in a box."</h3>
+            <h5 class="fw-bold mb-0 text-pink">Jerry, Harry, Zoro & MZnx</h5>
+            <p class="small text-uppercase opacity-75">Founding Team</p>
+        </div>
+    </section>
+
+    <footer class="text-white text-center">
+        <div class="container">
+            <h3 class="fw-bold mb-4">Gift<span class="text-pink">Joy</span></h3>
+            <div class="social-links mb-4">
+                <a href="#" class="mx-2"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="mx-2"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="mx-2"><i class="fab fa-twitter"></i></a>
+            </div>
+            <p class="opacity-50 small">&copy; 2026 GiftJoy Premium. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const counters = document.querySelectorAll('.counter');
+        const speed = 100;
+
+        const startCounting = () => {
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 20);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        };
+
+        // Scroll detection to trigger animation
+        let observer = new IntersectionObserver((entries) => {
+            if(entries[0].isIntersecting) {
+                startCounting();
+                observer.disconnect(); // Runs only once
+            }
+        }, { threshold: 0.5 });
+
+        observer.observe(document.querySelector('.stat-box'));
+    </script>
+</body>
+</html>

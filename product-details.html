@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | GiftJoy</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f8f9fa; }
+        
+        /* Navbar Styling */
+        .navbar { backdrop-filter: blur(15px); background: rgba(255, 255, 255, 0.9) !important; }
+        .nav-link { font-weight: 500; color: #555 !important; transition: 0.3s; font-size: 0.9rem; }
+        .nav-link:hover { color: #ff4d6d !important; }
+
+        .product-container { background: #fff; border-radius: 20px; padding: 40px; margin-top: 50px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .product-img-large { width: 100%; border-radius: 15px; height: 500px; object-fit: cover; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .price-tag { font-size: 2.5rem; color: #ff4d6d; font-weight: 700; margin: 20px 0; }
+        .btn-cart { background: #ff4d6d; color: white; border-radius: 30px; padding: 12px 40px; font-weight: 600; border: none; transition: 0.3s; }
+        .btn-cart:hover { background: #ff708d; transform: translateY(-2px); }
+        .breadcrumb-item a { color: #ff4d6d; text-decoration: none; }
+
+        /* Payment Selection Styling */
+        .payment-method-card { border: 1px solid #ddd; padding: 10px; border-radius: 12px; cursor: pointer; text-align: center; transition: 0.3s; display: block; }
+        .payment-method-card:hover { border-color: #ff4d6d; background: #fff5f6; }
+        input[type="radio"]:checked + .payment-method-card { border-color: #ff4d6d; background: #fff5f6; box-shadow: 0 0 8px rgba(255,77,109,0.2); }
+        .payment-info-box { display: none; background: #fef1f3; border: 1px dashed #ff4d6d; border-radius: 10px; padding: 10px; font-size: 0.85rem; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="home.html">Gift<span style="color:#ff4d6d">Joy</span></a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="birthday.html">Birthday</a></li>
+                    <li class="nav-item"><a class="nav-link" href="anniversary.html">Anniversary</a></li>
+                    <li class="nav-item"><a class="nav-link" href="personalized.html">Personalized</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="aboutus.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="reviews.html">Review Us</a></li>
+                </ul>
+                <div class="d-flex gap-2 mt-3 mt-lg-0">
+                    <a href="birthday.html" class="btn btn-outline-danger btn-sm rounded-pill px-3">Back to Shop</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mb-5">
+        <div class="product-container">
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="home.html">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Product Details</li>
+                </ol>
+            </nav>
+
+            <div class="row g-5">
+                <div class="col-md-6">
+                    <img id="main-img" src="" alt="Product Image" class="product-img-large">
+                </div>
+
+                <div class="col-md-6">
+                    <h1 class="display-5 fw-bold" id="p-title">Loading...</h1>
+                    <p class="price-tag" id="p-price">$0.00</p>
+                    
+                    <p id="p-desc" class="text-muted mb-4 lead">
+                        Make the celebration unforgettable with this premium gift. Hand-picked for quality and crafted to bring a smile to your loved ones.
+                    </p>
+
+                    <div class="mb-4">
+                        <label class="fw-bold mb-2 d-block">Quantity:</label>
+                        <input type="number" id="p-qty" class="form-control" value="1" min="1" style="width: 100px; border-radius: 10px;">
+                    </div>
+
+                    <div class="d-grid">
+                        <button class="btn btn-cart btn-lg" data-bs-toggle="modal" data-bs-target="#orderModal">
+                            <i class="fas fa-shopping-basket me-2"></i> Confirm Order
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="orderModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content" style="border-radius: 20px; border: none;">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold">Checkout Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="checkout-form">
+                        <div class="row">
+                            <div class="col-md-6 border-end">
+                                <div class="mb-3">
+                                    <label class="form-label small fw-bold">Full Name</label>
+                                    <input type="text" id="cust-name" class="form-control" placeholder="Enter your name" style="border-radius: 10px;" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-bold">Phone Number</label>
+                                    <input type="tel" id="cust-phone" class="form-control" placeholder="03xx-xxxxxxx" style="border-radius: 10px;" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-bold">Delivery Address</label>
+                                    <textarea id="cust-address" class="form-control" rows="3" placeholder="Street, City, Area" style="border-radius: 10px;" required></textarea>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold mb-3">Select Payment Method</label>
+                                <div class="row g-2">
+                                    <div class="col-6">
+                                        <input type="radio" class="btn-check" name="payment" id="pay-ep" value="EasyPaisa" required>
+                                        <label class="payment-method-card" for="pay-ep">
+                                            <i class="fas fa-mobile-screen-button"></i><br>EasyPaisa
+                                        </label>
+                                    </div>
+                                    <div class="col-6">
+                                        <input type="radio" class="btn-check" name="payment" id="pay-bank" value="Bank Transfer">
+                                        <label class="payment-method-card" for="pay-bank">
+                                            <i class="fas fa-university"></i><br>Bank
+                                        </label>
+                                    </div>
+                                    <div class="col-12">
+                                        <input type="radio" class="btn-check" name="payment" id="pay-cod" value="Cash on Delivery">
+                                        <label class="payment-method-card" for="pay-cod">
+                                            <i class="fas fa-truck"></i> Cash on Delivery
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div id="ep-info" class="payment-info-box">
+                                    <strong>EasyPaisa:</strong> 0300-1234567<br>
+                                    <strong>Name:</strong> GiftJoy Store
+                                </div>
+                                <div id="bank-info" class="payment-info-box">
+                                    <strong>Bank:</strong> HBL / Alfalah<br>
+                                    <strong>IBAN:</strong> PK1234567890
+                                </div>
+                                <div id="cod-info" class="payment-info-box">
+                                    <i class="fas fa-check-circle"></i> Pay when you receive your gift!
+                                </div>
+                                
+                                <p class="small text-muted mt-3">Note: For online payments, share screenshot on WhatsApp.</p>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-cart w-100 mt-4">Confirm Order</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const product = JSON.parse(localStorage.getItem('selectedProduct'));
+
+            // Descriptions for all 6 products
+            const descriptions = {
+                "Magic Photo Mug": "Watch your favorite memory appear! This heat-sensitive mug reveals your photo when hot liquid is poured. Perfect for surprise gifts.",
+                "Heart Photo Pillow": "Soft, cuddly, and personalized. High-quality velvet finish with your favorite picture printed in high definition.",
+                "Engraved Keychain": "Carry your loved ones everywhere. Premium stainless steel keychain with custom name or date engraving that never fades.",
+                "Wooden Photo Frame": "Elegant handcrafted wooden frame to preserve your special moments forever. Comes with premium glass protection.",
+                "Custom Print T-Shirt": "Express yourself with 100% cotton custom printed tees. Durable print that lasts many washes.",
+                "3D Photo Lamp": "Turn your photo into a glowing 3D masterpiece. Warm LED light with acrylic engraving. Perfect night lamp."
+            };
+
+            if (product) {
+                document.getElementById('p-title').innerText = product.name;
+                document.getElementById('p-price').innerText = product.price;
+                document.getElementById('main-img').src = product.image;
+                
+                if(descriptions[product.name]) {
+                    document.getElementById('p-desc').innerText = descriptions[product.name];
+                }
+
+                // Payment Toggle Logic
+                document.querySelectorAll('input[name="payment"]').forEach(radio => {
+                    radio.addEventListener('change', function() {
+                        document.getElementById('ep-info').style.display = (this.value === 'EasyPaisa') ? 'block' : 'none';
+                        document.getElementById('bank-info').style.display = (this.value === 'Bank Transfer') ? 'block' : 'none';
+                        document.getElementById('cod-info').style.display = (this.value === 'Cash on Delivery') ? 'block' : 'none';
+                    });
+                });
+
+                const checkoutForm = document.getElementById('checkout-form');
+                checkoutForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+
+                    const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+                    const custName = document.getElementById('cust-name').value;
+
+                    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                    cart.push({
+                        name: product.name,
+                        price: product.price,
+                        image: product.image,
+                        qty: parseInt(document.getElementById('p-qty').value),
+                        payment: paymentMethod,
+                        customer: {
+                            name: custName,
+                            phone: document.getElementById('cust-phone').value,
+                            address: document.getElementById('cust-address').value
+                        }
+                    });
+
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    alert("Order Confirmed via " + paymentMethod + "!");
+                    window.location.href = "cart.html"; 
+                });
+
+            } else {
+                window.location.href = "birthday.html";
+            }
+        });
+    </script>
+</body>
+</html>

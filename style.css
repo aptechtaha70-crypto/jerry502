@@ -1,0 +1,162 @@
+/* --- Google Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+:root {
+    --pink: #ff4d6d;
+    --dark-blue: #2b2d42;
+    --soft-pink: #fff0f3;
+    --light-gray: #f8f9fa;
+    --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--dark-blue);
+    background-color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* --- Utility Classes --- */
+.text-pink { color: var(--pink) !important; }
+.bg-soft-pink { background-color: var(--soft-pink); }
+
+/* --- Navbar Upgrade --- */
+.navbar {
+    transition: var(--transition);
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.navbar-brand span { color: var(--pink); }
+
+.nav-link {
+    font-weight: 500;
+    margin: 0 10px;
+    position: relative;
+}
+
+/* Nav Link Underline Animation */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--pink);
+    transition: var(--transition);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* --- Hero Section --- */
+.hero-section {
+    background: linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)), 
+                url('https://images.unsplash.com/photo-1513885535751-8b9238bd345a?q=80&w=1500');
+    background-size: cover;
+    background-position: center;
+    height: 85vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+/* --- Buttons --- */
+.btn-primary {
+    background-color: var(--pink);
+    border: none;
+    padding: 14px 35px;
+    border-radius: 50px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: #e03a5a;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 77, 109, 0.4);
+}
+
+/* --- Category Cards --- */
+.category-card {
+    border: 1px solid #eee;
+    border-radius: 20px;
+    transition: var(--transition);
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.category-card:hover {
+    transform: translateY(-12px);
+    background-color: var(--pink);
+    color: white !important;
+    border-color: var(--pink);
+    box-shadow: 0 15px 30px rgba(255, 77, 109, 0.2);
+}
+
+.category-card i {
+    transition: var(--transition);
+}
+
+.category-card:hover i {
+    color: white !important;
+    transform: scale(1.2);
+}
+
+/* --- Product Cards --- */
+.product-card {
+    transition: var(--transition);
+    border: none;
+    background: #fff;
+    border-radius: 20px;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.product-card .img-container {
+    overflow: hidden;
+    border-radius: 20px 20px 0 0;
+}
+
+.product-card img {
+    transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.product-card:hover img {
+    transform: scale(1.1);
+}
+
+/* --- Footer --- */
+footer {
+    background-color: #1a1a1a !important;
+    border-top: 4px solid var(--pink);
+}
+
+/* --- Animation for Smooth Reveal --- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-section h1 {
+    animation: fadeInUp 0.8s ease-out forwards;
+}

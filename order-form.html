@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Your Order | GiftJoy Premium</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        :root {
+            --primary-color: #ff4d6d;
+            --secondary-color: #ff758c;
+            --dark-color: #1a1a1a;
+            --bg-color: #fffafb;
+        }
+
+        body { 
+            background-color: var(--bg-color); 
+            font-family: 'Poppins', sans-serif; 
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .order-card { 
+            background: rgba(255, 255, 255, 0.95); 
+            border-radius: 30px; 
+            border: 1px solid rgba(255, 77, 109, 0.1); 
+            box-shadow: 0 20px 60px rgba(255, 77, 109, 0.15); 
+            overflow: hidden;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .header-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 30px;
+            color: white;
+            text-align: center;
+        }
+
+        /* Yahan List ke liye changes kiye hain */
+        .basket-preview-container {
+            max-height: 250px;
+            overflow-y: auto;
+            margin: -40px 20px 25px 20px;
+            padding: 10px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .product-summary { 
+            background: #fff; 
+            padding: 15px; 
+            border-radius: 20px; 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-bottom: 10px;
+            transition: 0.3s;
+            border: 1px solid #f8f8f8;
+        }
+        
+        .product-summary:hover { transform: scale(1.02); border-color: var(--primary-color); }
+
+        .product-summary img { 
+            width: 60px; 
+            height: 60px; 
+            object-fit: cover; 
+            border-radius: 12px; 
+        }
+
+        .total-badge-section {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: #fff0f2;
+            border-radius: 15px;
+            margin: 0 40px 20px 40px;
+        }
+
+        .form-control {
+            border-radius: 12px;
+            padding: 12px 15px;
+            border: 1.5px solid #eee;
+        }
+
+        .btn-confirm { 
+            background: var(--dark-color); 
+            color: white; 
+            padding: 15px; 
+            border-radius: 15px; 
+            font-weight: 600; 
+            width: 100%; 
+            transition: 0.4s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border:none;
+        }
+
+        .btn-confirm:hover { 
+            background: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.3);
+        }
+
+        .floating-icon { position: absolute; color: rgba(255, 77, 109, 0.05); z-index: -1; }
+        
+        /* Custom Scrollbar */
+        .basket-preview-container::-webkit-scrollbar { width: 5px; }
+        .basket-preview-container::-webkit-scrollbar-thumb { background: var(--secondary-color); border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="row justify-content-center position-relative">
+        <i class="fas fa-gift floating-icon fa-5x" style="top:-20px; left:0;"></i>
+        <i class="fas fa-heart floating-icon fa-4x" style="bottom:0; right:0;"></i>
+
+        <div class="col-md-6 col-lg-5">
+            <div class="card order-card">
+                <div class="header-section">
+                    <h2 class="fw-bold mb-1 animate__animated animate__pulse animate__infinite">Checkout</h2>
+                    <p class="mb-4 opacity-75">Your Premium Selection</p>
+                </div>
+                
+                <div class="basket-preview-container animate__animated animate__fadeInUp" id="basket-list">
+                    </div>
+
+                <div class="total-badge-section animate__animated animate__fadeIn">
+                    <small class="text-muted text-uppercase">Total Amount to Pay</small>
+                    <h3 class="fw-bold text-danger mb-0" id="grand-total">$0.00</h3>
+                </div>
+
+                <div class="px-4 pb-4 animate__animated animate__fadeInUp">
+                    <form id="whatsappForm">
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-uppercase text-muted">Delivery Name</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-0"><i class="fas fa-user text-muted"></i></span>
+                                <input type="text" class="form-control bg-light border-0" id="userName" placeholder="Who is receiving?" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-uppercase text-muted">WhatsApp Number</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-0"><i class="fas fa-phone text-muted"></i></span>
+                                <input type="tel" class="form-control bg-light border-0" id="userPhone" placeholder="03xx-xxxxxxx" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label small fw-bold text-uppercase text-muted">Full Address</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-0"><i class="fas fa-map-marker-alt text-muted"></i></span>
+                                <textarea class="form-control bg-light border-0" id="userAddress" rows="2" placeholder="Complete address for delivery" required></textarea>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-confirm">
+                            Confirm Order <i class="fab fa-whatsapp"></i>
+                        </button>
+                    </form>
+                    
+                    <div class="text-center mt-4">
+                        <a href="birthday.html" class="text-muted text-decoration-none small">
+                            <i class="fas fa-chevron-left me-1"></i> Back to Shop
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 1. LocalStorage se POORA CART load karna
+    const cart = JSON.parse(localStorage.getItem('myCart')) || [];
+    const basketList = document.getElementById('basket-list');
+    const grandTotalDisplay = document.getElementById('grand-total');
+
+    function displayOrder() {
+        if (cart.length === 0) {
+            basketList.innerHTML = '<div class="text-center p-3">Basket is empty</div>';
+            return;
+        }
+
+        let total = 0;
+        basketList.innerHTML = ''; // Pehle clear karein
+
+        cart.forEach(product => {
+            total += parseFloat(product.price.replace('$', ''));
+            basketList.innerHTML += `
+                <div class="product-summary">
+                    <img src="${product.image}" alt="product">
+                    <div>
+                        <h6 class="mb-0 fw-bold text-dark" style="font-size:0.85rem;">${product.name}</h6>
+                        <p class="mb-0 text-danger fw-bold">${product.price}</p>
+                    </div>
+                </div>
+            `;
+        });
+
+        grandTotalDisplay.innerText = `$${total.toFixed(2)}`;
+    }
+
+    // 2. WhatsApp Message Logic (Multi-Product Support)
+    document.getElementById('whatsappForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const btn = document.querySelector('.btn-confirm');
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Processing...';
+        
+        const name = document.getElementById('userName').value;
+        const phone = document.getElementById('userPhone').value;
+        const address = document.getElementById('userAddress').value;
+
+        // Saare products ko ek string mein convert karna
+        let itemsText = cart.map((item, i) => `${i+1}. ${item.name} (${item.price})`).join('%0A');
+        let finalBill = grandTotalDisplay.innerText;
+
+        const message = `*🔥 NEW ORDER CONFIRMED 🔥*%0A%0A` +
+                        `*🛒 BASKET ITEMS:*%0A${itemsText}%0A%0A` +
+                        `*💰 TOTAL BILL:* ${finalBill}%0A` +
+                        `----------------------------%0A` +
+                        `*👤 Customer:* ${name}%0A` +
+                        `*📞 Phone:* ${phone}%0A` +
+                        `*📍 Address:* ${address}%0A` +
+                        `----------------------------%0A` +
+                        `_Please confirm the delivery time._`;
+
+        setTimeout(() => {
+            window.open(`https://wa.me/923162657833?text=${message}`, '_blank');
+            btn.innerHTML = 'Confirm Order <i class="fab fa-whatsapp"></i>';
+        }, 800);
+    });
+
+    // Run display on load
+    displayOrder();
+</script>
+
+</body>
+</html>
